@@ -1,0 +1,41 @@
+/* Stage 14: independent vector cursor animation, while preserving the existing space. */
+.retro-particle.m14-fx{position:fixed!important;z-index:9000;pointer-events:none!important;display:block;background:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;filter:none!important;animation:none!important;transform-origin:50% 50%;border-radius:0!important;overflow:visible;will-change:transform,opacity}
+.retro-particle.m14-fx svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .6px .6px #0003)}
+.reduced-retro .retro-particle.m14-fx,.retro-hidden .retro-particle.m14-fx,.arc-open .retro-particle.m14-fx{display:none!important}
+@media(prefers-reduced-motion:reduce),(hover:none),(pointer:coarse){.retro-particle.m14-fx{display:none!important}}
+.m14-product-copy{line-height:1.8;margin:.8em 0;text-align:left;overflow-wrap:anywhere}
+/* Gloss, real edges and multiple-stage animation for the established portal ornaments. */
+.m12-class-seal,.m12-corp-mark{box-shadow:inset 0 1px 1px #fff8,inset 0 -2px 4px #0003,0 2px 4px #283e4c26}
+.m12-game-symbol{box-shadow:inset 0 1px 0 #fff5,inset 0 -2px 2px #0004,0 1px 3px #182c3626}
+.m12-edu-pic,.m12-parent-photo,.m12-corp-view,.m12-school-reel{isolation:isolate}
+.m12-edu-pic img,.m12-parent-photo img,.m12-corp-view img,.m12-school-reel img{image-rendering:auto}
+.m12-edu-slide img,.m12-corp-shot img{backface-visibility:hidden}
+.m12-lab-screen{box-shadow:inset 0 0 10px #0008,inset 0 0 0 1px #b1e1bf55,0 2px 3px #172c3933}
+.m12-edu-notice a:hover,.m12-headlines a:hover{text-decoration:underline;text-underline-offset:2px}
+/* The school strip is an optical film highlight, the company panel uses mechanical shutters,
+   the community book actually turns a leaf. No text or links move out of their hit area. */
+.m12-class-seal{box-shadow:none}
+.m12-class-photo:after{content:'';position:absolute;inset:5px;pointer-events:none;background:linear-gradient(116deg,transparent 22%,#fff1 38%,#fff9 45%,#fff2 49%,transparent 64%);transform:translateX(-110%);animation:m14-photoflash 7.4s ease-in-out infinite;clip-path:inset(0)}
+.m12-class-photo{overflow:hidden}
+@keyframes m14-photoflash{0%,58%,100%{opacity:0;transform:translateX(-110%)}63%{opacity:1;transform:translateX(-95%)}77%{opacity:.9;transform:translateX(100%)}81%{opacity:0;transform:translateX(110%)}}
+.m12-school-reel>div:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 0 0 14px #0e263d77;border:1px solid #f2f9fc55}
+.m12-school-reel>div:after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:linear-gradient(0deg,transparent 0 40%,#e2f8ff9c 49%,#fff 50%,#e2f8ff80 51%,transparent 63%);animation:m14-filmline 10s ease-in-out infinite;animation-delay:calc(var(--i)*-3.3s)}
+@keyframes m14-filmline{0%,4%{opacity:0;transform:translateY(-100%)}8%{opacity:.7}15%{opacity:.45;transform:translateY(100%)}17%,100%{opacity:0;transform:translateY(100%)}}
+.m12-school-reel span{z-index:2;animation:m14-filmcaption 10s ease-in-out infinite;animation-delay:calc(var(--i)*-3.3s)}
+@keyframes m14-filmcaption{0%,100%{background:#163b62d9;color:#fff}7%,20%{background:#1e5e87ed;color:#fff4c4;text-shadow:0 1px 2px #173451}27%{background:#163b62d9;color:#fff}}
+.m12-corp-shot:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,#d9e7ee70 0 1px,#173e6b88 1px 4px,transparent 4px 7px);clip-path:inset(0 0 100%);opacity:0;animation:m14-shutter 12s ease-in-out infinite}
+.m12-corp-shot.s1:before{animation-delay:4s}.m12-corp-shot.s2:before{animation-delay:8s}.m12-corp-shot span{z-index:2;box-shadow:inset 0 1px #c6e0f26b}
+@keyframes m14-shutter{0%,62%,100%{clip-path:inset(0 0 100%);opacity:0}4%{opacity:.72;clip-path:inset(0 0 92%)}9%{opacity:.64;clip-path:inset(0 0 0)}15%{opacity:.2;clip-path:inset(100% 0 0)}18%{opacity:0;clip-path:inset(100% 0 0)}}
+.m12-corp-shot:after{animation:m14-corp-light 12s ease-in-out infinite}
+@keyframes m14-corp-light{0%,18%{opacity:0;transform:translateX(-120%)}22%{opacity:.72;transform:translateX(-90%)}33%{opacity:.8;transform:translateX(120%)}39%,100%{opacity:0;transform:translateX(120%)}}
+.m12-parent-page{filter:drop-shadow(1px 1px .5px #8b684a90);animation:m14-bookleaf 7.5s cubic-bezier(.48,.1,.3,.96) infinite}
+@keyframes m14-bookleaf{0%,57%,100%{transform:scaleX(1) skewY(0);opacity:1}67%{transform:scaleX(.2) skewY(-7deg);opacity:.9}76%{transform:scaleX(-.96) skewY(2deg);opacity:1}83%{transform:scaleX(-.96);opacity:0}87%{transform:scaleX(1);opacity:0}92%{opacity:1}}
+.m12-lab-screen svg{background:radial-gradient(ellipse at 45% 35%,#294c38,#14291e 80%)}
+.m12-lab-screen>div span:before{animation:m14-led 3s ease-in-out infinite;box-shadow:0 0 3px #3cb750}
+@keyframes m14-led{0%,100%,72%{background:#236b2a;box-shadow:none}25%,47%{background:#82ed65;box-shadow:0 0 5px #70df5a}}
+.r11-sky{background:linear-gradient(#6babd7,#b9d9ec 65%,#e3f3fc);box-shadow:inset 0 1px #fff9}
+.r11-sun{border:2px solid #e5a332;background:radial-gradient(circle at 35% 30%,#fffbd0,#ffe77b 50%,#eab130 85%);box-shadow:0 0 9px #ffe699,0 0 22px #fff4b9}
+.r11-cloud{background:linear-gradient(#fff,#e8f1f5 68%,#b8d2e3);box-shadow:0 3px 5px #436e9b22}
+body.reduced-retro .m12-class-photo:after,body.reduced-retro .m12-school-reel>div:after,body.reduced-retro .m12-corp-shot:before,body.retro-hidden .m12-class-photo:after,body.retro-hidden .m12-school-reel>div:after,body.retro-hidden .m12-corp-shot:before,.arc-open .m12-class-photo:after,.arc-open .m12-school-reel>div:after,.arc-open .m12-corp-shot:before{animation:none!important;opacity:0!important}
+body.reduced-retro .m12-lab-screen>div span:before,body.retro-hidden .m12-lab-screen>div span:before,.arc-open .m12-lab-screen>div span:before{animation:none!important}
+@media(prefers-reduced-motion:reduce){.m12-class-photo:after,.m12-school-reel>div:after,.m12-corp-shot:before,.m12-lab-screen>div span:before{animation:none!important;opacity:0!important}}
